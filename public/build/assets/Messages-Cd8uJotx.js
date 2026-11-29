@@ -1,0 +1,1 @@
+import{t as e}from"./Messages-Bu_RF9cf.js";import{k as t}from"./client-DLusM-V0.js";var n=document.getElementById(`MessagesView`);t(e,{target:n,props:{questionId:n.dataset.questionId,questionContext:{isAnswered:!0}}});
