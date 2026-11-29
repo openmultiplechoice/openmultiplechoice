@@ -31,7 +31,7 @@ RUN composer install \
         --no-scripts
 
 # --- Runtime image -----------------------------------------------------
-FROM php:8.3-cli-alpine
+FROM php:8.5-cli-alpine
 
 RUN apk add --no-cache sqlite-libs git \
     && apk add --no-cache --virtual .build-deps sqlite-dev \
