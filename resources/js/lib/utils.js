@@ -16,3 +16,17 @@ export function scrollToCenter(element, behavior = 'smooth') {
 
     container.scrollTo({ top: Math.max(0, scrollTop), behavior: behavior });
 }
+
+/**
+ * Compare function to sort objects (e.g. subjects or modules) by their name.
+ * @param {{name: string}} a
+ * @param {{name: string}} b
+ */
+export function compareByName(a, b) {
+    // To make the list sorted by name in Chromium-based browsers, we need
+    // to return -1 / 0 / 1 instead of true / false based on the comparison
+    // of two entries. See https://issues.chromium.org/issues/42200309
+    if (a.name > b.name) return 1;
+    if (a.name < b.name) return -1;
+    return 0;
+}

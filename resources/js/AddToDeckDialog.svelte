@@ -5,6 +5,7 @@
     import { onMount, untrack } from "svelte";
 
     import { UserSettings } from "./UserSettingsStore.js";
+    import { compareByName } from "./lib/utils.js";
 
     let { questionId, questionAddToDeckIncludedCount = $bindable() } = $props();
 
@@ -60,7 +61,7 @@
         axios
             .get("/api/modules")
             .then(function (response) {
-                modules = response.data;
+                modules = response.data.sort(compareByName);
                 const bySubject = new Map();
                 for (const m of modules) {
                     if (!bySubject.has(m.subject.id)) {
@@ -68,7 +69,7 @@
                     }
                     bySubject.get(m.subject.id).modules.push(m);
                 }
-                subjects = [...bySubject.values()];
+                subjects = [...bySubject.values()].sort(compareByName);
             })
             .catch(function (error) {
                 console.log(error);

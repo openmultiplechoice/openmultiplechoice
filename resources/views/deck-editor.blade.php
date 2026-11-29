@@ -38,7 +38,7 @@
                     <option value="" selected>Select a module ...</option>
                     @foreach ($subjects as $subject)
                         <optgroup label="{{ $subject->name }}">
-                        @foreach ($subject->modules->sortBy('name') as $module)
+                        @foreach ($subject->modules->sortBy('name', SORT_STRING) as $module)
                             <option value="{{ $module->id }}" {{ ($module->id == $deck->module_id) ? 'selected' : '' }}>{{ $module->name }}</option>
                         @endforeach
                     @endforeach
