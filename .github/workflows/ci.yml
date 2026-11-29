@@ -29,13 +29,13 @@ jobs:
         run: |
           mkdir -p /tmp/ec
           pushd /tmp/ec
-          curl -fsSLO https://github.com/editorconfig-checker/editorconfig-checker/releases/download/2.8.0/ec-linux-amd64.tar.gz
-          tar xvf ec-linux-amd64.tar.gz
-          sudo install bin/ec-linux-amd64 /usr/local/bin/ec
+          curl -fsSLO https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.0.2/editorconfig-checker-linux-amd64.tar.gz
+          tar xvf editorconfig-checker-linux-amd64.tar.gz
+          sudo install editorconfig-checker /usr/local/bin/editorconfig-checker
           popd
 
       - name: Run editorconfig-checker
-        run: ec
+        run: editorconfig-checker
 
       - name: Run php-cs-fixer
         run: |
