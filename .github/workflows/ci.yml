@@ -8,7 +8,7 @@ on:
 
 jobs:
   linter:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     steps:
 
@@ -43,7 +43,7 @@ jobs:
             fix --verbose --dry-run --diff --rules=-no_extra_blank_lines .
 
   tests:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     steps:
 
