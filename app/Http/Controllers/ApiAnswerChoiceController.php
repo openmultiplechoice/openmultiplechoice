@@ -84,7 +84,9 @@ class ApiAnswerChoiceController extends Controller
             return response()->json(['error' => 'Forbidden'], 403);
         }
 
-        AnswerChoice::destroy($answerChoiceId);
+        // Only delete the answer choice if it belongs to the session
+        // checked above, not any answer choice of any user
+        $session->answerChoices()->where('id', $answerChoiceId)->delete();
 
         return response()->noContent();
     }
