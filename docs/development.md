@@ -256,7 +256,7 @@ composer update
 
 If `composer install` leads to an error like the example below, the issue could
 be a more recent php version on the machine where the update was done (for example,
-php8.4 on the developer machine and php8.3 on the target server).
+php8.6 on the developer machine and php8.5 on the target server).
 
 ```
 $ composer install
@@ -272,10 +272,10 @@ Your lock file does not contain a compatible set of packages. Please run compose
 ```
 
 In this case, make sure to use a compatible php version for the update. For
-example, on a macOS system with a brew php8.3. installation:
+example, on a macOS system with a brew php8.5. installation:
 
 ```
-/opt/homebrew/opt/php@8.3/bin/php /opt/homebrew/bin/composer update
+/opt/homebrew/opt/php@8.5/bin/php /opt/homebrew/bin/composer update
 ```
 
 To upgrade packages to the latest version, find all outdated packages, update

@@ -34,7 +34,7 @@ class DeckSubmissionController extends Controller
         ]);
 
         $deck = Deck::with('submission')->findOrFail($validated['deck_id']);
-        if (!$request->user()->is_admin && !$request->user()->id == $deck->user_id) {
+        if (!$request->user()->is_admin && $request->user()->id != $deck->user_id) {
             abort(403, 'Unauthorized');
         }
         // If the deck was already submitted or is already listed publicly, return an error message.
@@ -60,7 +60,7 @@ class DeckSubmissionController extends Controller
     public function destroy(Request $request, DeckSubmission $submission)
     {
         if (!$request->user()->is_admin && !$request->user()->is_moderator
-            && !$request->user()->id == $submission->deck->user_id) {
+            && $request->user()->id != $submission->deck->user_id) {
             abort(403, 'Unauthorized');
         }
         // Get name of deck before deleting it
