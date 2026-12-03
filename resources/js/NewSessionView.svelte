@@ -7,6 +7,7 @@
     import NewSessionSuperDeckView from "./NewSessionSuperDeckView.svelte";
 
     import { UserSettings } from "./UserSettingsStore.js";
+    import { compareByName } from "./lib/utils.js";
 
     let modules = $state([]);
     let subjects = $state([]);
@@ -37,30 +38,14 @@
                 modules = modulesArr.filter(
                     (value, index, self) =>
                         index === self.findIndex((o) => o.id === value.id)
-                ).sort(function (a, b) {
-                    // To make the list of modules sorted by name in Chromium-
-                    // based browsers, we need to return -1 / 0 / 1 instead of
-                    // true / false based on the comparison of two entries.
-                    // See https://issues.chromium.org/issues/42200309
-                    if (a.name > b.name) return 1;
-                    if (a.name < b.name) return -1;
-                    return 0;
-                });
+                ).sort(compareByName);
                 var subjectsArr = modules
                     .map((m) => m.subject)
                     .filter((v) => !!v);
                 subjects = subjectsArr.filter(
                     (value, index, self) =>
                         index === self.findIndex((o) => o.id === value.id)
-                ).sort(function (a, b) {
-                    // To make the list of modules sorted by name in Chromium-
-                    // based browsers, we need to return -1 / 0 / 1 instead of
-                    // true / false based on the comparison of two entries.
-                    // See https://issues.chromium.org/issues/42200309
-                    if (a.name > b.name) return 1;
-                    if (a.name < b.name) return -1;
-                    return 0;
-                });
+                ).sort(compareByName);
             })
             .catch(function (error) {
                 alert(error);

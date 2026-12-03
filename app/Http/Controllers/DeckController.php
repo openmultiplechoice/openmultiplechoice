@@ -110,7 +110,9 @@ class DeckController extends Controller
         abort_if($deck->access == "private" && $deck->user_id != Auth::id() && !Auth::user()->is_admin, 404);
         abort_if($deck->access == "public-ro" && $deck->user_id != Auth::id() && !Auth::user()->is_admin, 403);
 
-        $subjects = Subject::orderBy('name')->with('modules')->get();
+        // Sort in PHP rather than in the database to get the same order as
+        // the module list in AddToDeckDialog (independent of the collation)
+        $subjects = Subject::has('modules')->with('modules')->get()->sortBy('name', SORT_STRING);
         // Load the submission relationship to check if the deck has been submitted (used in template)
         $deck->load('submission');
 
