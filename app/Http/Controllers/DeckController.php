@@ -85,8 +85,9 @@ class DeckController extends Controller
 
         $nextQuestion = $questions->first();
 
-        // Load the submission relationship to check if the deck has been submitted and count bookmarks (used in template)
-        $deck->load('submission');
+        // Load the submission relationship to check if the deck has been submitted, the module
+        // and subject (shown above the deck name) and count bookmarks (used in template)
+        $deck->load(['submission', 'module.subject']);
         $deck->loadCount('bookmarks');
 
         $urlPrev = null;
