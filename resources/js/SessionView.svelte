@@ -513,12 +513,9 @@
     </div>
     <div class="row">
         <div class="col mb-1">
-            {#if !examMode && settingsShowProgressBar && (!sessionComplete || !currentQuestionContext.isAnswered)}
+            {#if !examMode && settingsShowProgressBar}
                 <SessionProgressBar
                     bind:progressPercentage />
-            {/if}
-            {#if sessionComplete && currentQuestionContext.isAnswered}
-                <SessionOutro bind:answerChoices bind:sessionStartTime={data.session.created_at} bind:progressPercentage sessionId={data.session.id} />
             {/if}
         </div>
     </div>
@@ -536,6 +533,9 @@
             class:offset-xxl-3={!settingsShowSidebar}
             class="col-md-12 col-xl-8 col-xxl-6">
 
+            {#if sessionComplete && currentQuestionContext.isAnswered}
+                <SessionOutro bind:answerChoices bind:sessionStartTime={data.session.created_at} bind:progressPercentage sessionId={data.session.id} />
+            {/if}
             <SessionQuestionNav
                 bind:data
                 bind:currentQuestionId={data.session.current_question_id}
