@@ -70,7 +70,8 @@ class ApiDeckController extends Controller
                     $query->select('id', 'user_id')
                         ->where('user_id', '=', $userId);
                 }])
-                ->orderBy('exam_at', 'desc')
+                // Decks without exam date are sorted by creation date
+                ->orderByRaw('COALESCE(exam_at, created_at) DESC')
                 ->orderBy('id', 'desc')
                 ->paginate(self::PAGE_SIZE)->withQueryString();
 
