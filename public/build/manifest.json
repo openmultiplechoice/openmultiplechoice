@@ -3,8 +3,8 @@
     "file": "assets/Messages-BOxywP3T.css",
     "src": "_Messages-BOxywP3T.css"
   },
-  "_Messages-Bu_RF9cf.js": {
-    "file": "assets/Messages-Bu_RF9cf.js",
+  "_Messages-mQZp502a.js": {
+    "file": "assets/Messages-mQZp502a.js",
     "name": "Messages",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
@@ -379,12 +379,12 @@
     ]
   },
   "resources/js/Messages.js": {
-    "file": "assets/Messages-Cd8uJotx.js",
+    "file": "assets/Messages-CmVipwxT.js",
     "name": "Messages",
     "src": "resources/js/Messages.js",
     "isEntry": true,
     "imports": [
-      "_Messages-Bu_RF9cf.js",
+      "_Messages-mQZp502a.js",
       "_client-DLusM-V0.js"
     ]
   },
@@ -416,7 +416,7 @@
     ]
   },
   "resources/js/SessionView.js": {
-    "file": "assets/SessionView-D06000a0.js",
+    "file": "assets/SessionView-CBZxXIjL.js",
     "name": "SessionView",
     "src": "resources/js/SessionView.js",
     "isEntry": true,
@@ -424,7 +424,7 @@
       "_rolldown-runtime-BLXQ4ufn.js",
       "_client-DLusM-V0.js",
       "_debounce-CycxUHvJ.js",
-      "_Messages-Bu_RF9cf.js",
+      "_Messages-mQZp502a.js",
       "_parseISO-D2y0MFeZ.js",
       "_formatDistance-DRiCan_0.js",
       "_SessionProgressBar-Bv19SJgD.js",

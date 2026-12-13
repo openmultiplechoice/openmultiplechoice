@@ -220,17 +220,18 @@
         {#each nestedMessages as message, i (message.id)}
             <MessageView bind:message={nestedMessages[i]} bind:questionId indent={0} {addMessage} {updateMessage} />
         {:else}
-            <div class="mb-3 d-flex justify-content-center">
-                {#if loadingStatus === Status.LOADING}
-                    <div class="spinner-border text-secondary" role="status">
-                        <span class="visually-hidden">Loading messages ...</span>
-                    </div>
-                {:else if loadingStatus === Status.EMPTY}
-                    <p class="text-muted">
-                        <small>No comments yet. Be the first to leave a comment!</small>
-                    </p>
-                {/if}
-            </div>
+            <!-- Spinner and message share one text line to avoid a layout jump -->
+            <p class="mb-3 text-center text-muted">
+                <small>
+                    {#if loadingStatus === Status.LOADING}
+                        <span class="spinner-border spinner-border-sm text-secondary" role="status">
+                            <span class="visually-hidden">Loading messages ...</span>
+                        </span>
+                    {:else if loadingStatus === Status.EMPTY}
+                        No comments yet. Be the first to leave a comment!
+                    {/if}
+                </small>
+            </p>
         {/each}
 
         {#if showEditor}
