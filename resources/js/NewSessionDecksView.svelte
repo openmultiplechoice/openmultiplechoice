@@ -1,5 +1,6 @@
 <script>
     import { run, preventDefault } from 'svelte/legacy';
+    import { format, parseISO } from "date-fns";
 
     import NewSessionDeckStats from "./NewSessionDeckStats.svelte";
     import NewSessionDeckView from "./NewSessionDeckView.svelte";
@@ -18,6 +19,23 @@
             fetchDecks();
         })();
     });
+
+    // Last day of the university year as MM-DD, e.g. "09-30" (optional)
+    const universityYearEnd = document.getElementById("appconfig")?.dataset.universityYearEnd;
+
+    // The date shown on the deck: exam date, else creation date
+    function deckDate(deck) {
+        return deck.exam_at ?? deck.created_at;
+    }
+
+    // The university year of the deck's date, e.g. "2025/26", or "2025" if
+    // the year ends on 12-31
+    function universityYear(deck) {
+        const date = parseISO(deckDate(deck));
+        const year = Number(format(date, "yyyy"));
+        const endYear = format(date, "MM-dd") > universityYearEnd ? year + 1 : year;
+        return universityYearEnd === "12-31" ? `${endYear}` : `${endYear - 1}/${String(endYear).slice(2)}`;
+    }
 
     function getURLParam(p) {
         return new URLSearchParams(window.location.search).get(p);
@@ -46,16 +64,7 @@
             .then(function (response) {
                 pageData = response.data;
                 decks = pageData.data;
-                decks.sort(function (a, b) {
-                    if (a.exam_at === null || b.exam_at === null) {
-                        if (a.id < b.id) return 1;
-                        if (a.id > b.id) return -1;
-                        return 0;
-                    }
-                    if (a.exam_at < b.exam_at) return 1;
-                    if (a.exam_at > b.exam_at) return -1;
-                    return 0;
-                });
+                decks.sort((a, b) => deckDate(b).localeCompare(deckDate(a)) || b.id - a.id);
             })
             .catch(function (error) {
                 alert(error);
@@ -104,6 +113,12 @@
 <div class="row">
     {#if decks}
         {#each decks as deck, i (deck.id)}
+            {#if universityYearEnd && (i === 0 || universityYear(deck) !== universityYear(decks[i - 1]))}
+                <div class="col-12 d-flex align-items-center gap-3 mt-2 mb-3 fw-semibold text-body-emphasis">
+                    {universityYear(deck)}
+                    <hr class="flex-grow-1 my-0 text-body-secondary">
+                </div>
+            {/if}
             <NewSessionDeckView bind:deck={decks[i]} {selectDeck} bind:selectedDecks />
         {:else}
             <div class="col">
