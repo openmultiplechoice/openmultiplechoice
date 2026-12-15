@@ -98,31 +98,6 @@ class ApiDeckController extends Controller
         );
     }
 
-    public function indexWithQuestionIds(Request $request)
-    {
-        $user = Auth::user();
-
-        $personalDeckIds = Deck::query()
-            ->select('id')
-            ->personalDecksBy($user);
-
-        $bookmarkedWritableDeckIds = Deck::query()
-            ->select('decks.id')
-            ->join('deck_bookmark', 'decks.id', '=', 'deck_bookmark.deck_id')
-            ->where('deck_bookmark.user_id', $user->id)
-            ->where('decks.access', 'public-rw');
-
-        $candidateDeckIds = $personalDeckIds->union($bookmarkedWritableDeckIds);
-
-        $decks = Deck::query()
-            ->select('decks.id', 'decks.name', 'decks.module_id')
-            ->whereIn('decks.id', $candidateDeckIds)
-            ->with('questions:id')
-            ->get();
-
-        return response()->json($decks);
-    }
-
     public function show($id)
     {
         $deck = Deck::with('cases', 'cases.questions:id,case_id', 'questions.answers', 'questions.images', 'questions.case')->find($id);

@@ -54,7 +54,6 @@ Route::group(['middleware' => ['api', 'auth:sanctum'], 'as' => 'api.'], function
     Route::get('modules/byname', [ApiModuleController::class, 'showByName']);
     Route::resource('modules', ApiModuleController::class);
 
-    Route::get('decks/with_question_ids', [ApiDeckController::class, 'indexWithQuestionIds']);
     Route::post('decks/{deck}/addquestion', [ApiDeckController::class, 'addQuestionById']);
     Route::post('decks/{deck}/removequestion', [ApiDeckController::class, 'removeQuestionById']);
     Route::resource('decks', ApiDeckController::class);
@@ -66,6 +65,7 @@ Route::group(['middleware' => ['api', 'auth:sanctum'], 'as' => 'api.'], function
     Route::resource('cases', ApiCaseController::class);
 
     Route::get('questions/showbylegacyid', [ApiQuestionController::class, 'showByLegacyId']);
+    Route::get('questions/{question}/add_to_deck_candidates', [ApiQuestionController::class, 'indexAddToDeckCandidates']);
     Route::resource('questions', ApiQuestionController::class);
     Route::resource('questions.answers', ApiQuestionAnswerController::class);
     Route::resource('questions.images', ApiQuestionImageController::class);
