@@ -5,6 +5,7 @@
 
     let questionIds = $state([]);
     let validAnswerChoices = $state([]);
+    let everIncorrectQuestionIds = $state([]);
     let statsRequestId = 0;
 
     $effect(() => {
@@ -19,6 +20,7 @@
             return;
         }
         untrack(() => fetchAnswers(d));
+        return () => { ++statsRequestId; };
     });
 
     function fetchAnswers(decks) {
@@ -32,6 +34,7 @@
         // otherwise we show old stats until the stats for the
         // new set of questions are computed
         validAnswerChoices = [];
+        everIncorrectQuestionIds = [];
 
         axios.post('/api/answerchoices/latest_by_question_id', { question_ids: questionIds })
             .then(response => {
@@ -40,17 +43,13 @@
                     return;
                 }
                 validAnswerChoices = response.data.answer_choices;
+                everIncorrectQuestionIds = response.data.ever_incorrect_question_ids;
             })
             .catch(error => {
                 if (requestId !== statsRequestId) {
                     return;
                 }
                 console.error("Failed to fetch latest answers", error);
-            })
-            .finally(() => {
-                if (requestId !== statsRequestId) {
-                    return;
-                }
             });
     }
 
@@ -79,10 +78,11 @@
 
     let incorrectAnsweredQuestionsIds = $derived(validAnswerChoices.filter(a => !a.is_correct).map(ac => ac.question_id));
 
-    function createSession(questionIds) {
+    function createSession(questionIds, deckName) {
         const data = {
             module_id: moduleId,
             question_ids: questionIds,
+            ...(deckName ? { deck_name: deckName } : {}),
         };
         axios
             .post('/api/sessions/newfromquestionids', data)
@@ -124,7 +124,7 @@
             </div>
     </div>
     <div class="row mb-1">
-        <div class="col-lg-7">
+        <div class="col-xl-7">
             <div class="alert border rounded-3 vstack gap-2">
                 {#if numCorrectAnsweredQuestions > 0}
                     <div class="row align-items-center lh-1">
@@ -161,26 +161,29 @@
                 {/if}
             </div>
         </div>
-        <div class="col-lg-5">
-            {#if numIncorrectAnsweredQuestions > 0}
+        <div class="col-xl-5">
+            {#if numIncorrectAnsweredQuestions > 0 || everIncorrectQuestionIds.length > 0}
                 <div class="alert py-0">
                     <div class="d-grid gap-2">
                         {#if numIncorrectAnsweredQuestions >= 40}
                             <button onclick={() => createSession(incorrectAnsweredQuestionsIds.slice(0, 30))}
-                                class="btn btn-sm btn-primary" type="button">
-                                    <i class="bi bi-repeat"></i> Repeat <span class="badge text-bg-light font-monospace">30</span> incorrect
+                                class="btn btn-sm btn-primary text-start" type="button">
+                                    <i class="bi bi-repeat"></i> Repeat <span class="badge text-bg-light font-monospace">30</span> incorrect on last attempt
                             </button>
                         {/if}
-                        {#if numIncorrectAnsweredQuestions >= 70}
-                            <button onclick={() => createSession(incorrectAnsweredQuestionsIds.slice(0, 60))}
-                                class="btn btn-sm btn-primary" type="button">
-                                    <i class="bi bi-repeat"></i> Repeat <span class="badge text-bg-light font-monospace">60</span> incorrect
+                        {#if numIncorrectAnsweredQuestions > 0}
+                            <button onclick={() => createSession(incorrectAnsweredQuestionsIds)}
+                                class="btn btn-sm btn-primary text-start" type="button">
+                                    <i class="bi bi-repeat"></i> Repeat <span class="badge text-bg-light font-monospace">{numIncorrectAnsweredQuestions}</span> incorrect on last attempt
                             </button>
                         {/if}
-                        <button onclick={() => createSession(incorrectAnsweredQuestionsIds)}
-                            class="btn btn-sm btn-primary" type="button">
-                                <i class="bi bi-repeat"></i> Repeat <span class="badge text-bg-light font-monospace">{numIncorrectAnsweredQuestions}</span> incorrect
-                        </button>
+                        {#if everIncorrectQuestionIds.length > 0}
+                            <button onclick={() => createSession(everIncorrectQuestionIds, `Repeat all ${everIncorrectQuestionIds.length} ever incorrect questions`)}
+                                class="btn btn-sm btn-outline-primary text-start" type="button"
+                                title="Past mistakes in the current deck category and page, including questions answered correctly later">
+                                <i class="bi bi-clock-history"></i> Repeat <span class="badge text-bg-primary font-monospace">{everIncorrectQuestionIds.length}</span> ever incorrect
+                            </button>
+                        {/if}
                     </div>
                 </div>
             {/if}

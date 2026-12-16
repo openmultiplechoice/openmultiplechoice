@@ -12,6 +12,11 @@ use App\Models\Session;
 
 class ApiAnswerChoiceController extends Controller
 {
+    /**
+     * For the given questions, return the current user's latest answer
+     * per question and the IDs of all questions the user has ever
+     * answered incorrectly (in any of their sessions).
+     */
     public function indexByQuestionId(Request $request)
     {
         $validated = $request->validate([
@@ -22,25 +27,47 @@ class ApiAnswerChoiceController extends Controller
         $questionIds = $validated['question_ids'];
 
         if (empty($questionIds)) {
-            return response()->json(['answer_choices' => []]);
+            return response()->json(['answer_choices' => [], 'ever_incorrect_question_ids' => []]);
         }
 
-        $latestAnswerIdsSubquery = DB::table('answer_choices')
+        // For all given question IDs, collect the latest answer by ID and
+        // add two meta attributes `max_id` (ID of the latest answer) and
+        // `ever_incorrect` (1 if any answer was incorrect, else 0; mapped
+        // to integers as PostgreSQL has no MAX() for booleans)
+        $answerHistory = DB::table('answer_choices')
             ->join('sessions', 'sessions.id', '=', 'answer_choices.session_id')
             ->where('sessions.user_id', Auth::id())
             ->whereIn('answer_choices.question_id', $questionIds)
             ->selectRaw('MAX(answer_choices.id) as max_id')
+            ->selectRaw('MAX(CASE WHEN answer_choices.is_correct = FALSE THEN 1 ELSE 0 END) as ever_incorrect')
             ->groupBy('answer_choices.question_id');
 
+        // Join the answer rows back in to get the details of each latest
+        // answer, and carry `ever_incorrect` along so that one query
+        // answers both questions
         $latestAnswers = DB::table('answer_choices')
-            ->joinSub($latestAnswerIdsSubquery, 'latest', function ($join) {
-                $join->on('answer_choices.id', '=', 'latest.max_id');
-            })
-            ->select('answer_choices.question_id', 'answer_choices.is_correct', 'answer_choices.help_used')
+            ->joinSub($answerHistory, 'history', 'answer_choices.id', '=', 'history.max_id')
+            ->select('answer_choices.question_id', 'answer_choices.is_correct', 'answer_choices.help_used', 'history.ever_incorrect')
             ->get();
+
+        // Every question ever answered incorrectly has a latest answer, so
+        // looping over the latest answers finds all of them. Drop the
+        // helper column afterwards to keep `answer_choices` unchanged for
+        // existing clients.
+        $everIncorrectQuestionIds = [];
+        foreach ($latestAnswers as $answer) {
+            if ($answer->ever_incorrect) {
+                $everIncorrectQuestionIds[] = $answer->question_id;
+            }
+            unset($answer->ever_incorrect);
+        }
+        // Return the IDs in a stable order, independent of the database's
+        // join order
+        sort($everIncorrectQuestionIds, SORT_NUMERIC);
 
         return response()->json([
             'answer_choices' => $latestAnswers,
+            'ever_incorrect_question_ids' => $everIncorrectQuestionIds,
         ]);
     }
 

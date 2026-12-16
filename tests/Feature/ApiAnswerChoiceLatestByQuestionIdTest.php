@@ -23,7 +23,47 @@ class ApiAnswerChoiceLatestByQuestionIdTest extends TestCase
         $this->actingAs($user)
             ->postJson('/api/answerchoices/latest_by_question_id', ['question_ids' => []])
             ->assertOk()
-            ->assertJson(['answer_choices' => []]);
+            ->assertExactJson(['answer_choices' => [], 'ever_incorrect_question_ids' => []]);
+    }
+
+    public function testEverIncorrectUsesOnlyOwnHistoryAndRequestedQuestions(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $module = Module::factory()->create();
+        $deck = Deck::factory()->create(['module_id' => $module->id, 'user_id' => $user->id]);
+        $questions = Question::factory()->count(5)->create(['is_invalid' => false]);
+        $deck->questions()->attach($questions->modelKeys());
+
+        foreach ([false, false, true] as $correct) {
+            $session = Session::factory()->create(['user_id' => $user->id, 'deck_id' => $deck->id, 'name' => 'History']);
+            AnswerChoice::factory()->create([
+                'session_id' => $session->id, 'question_id' => $questions[0]->id, 'is_correct' => $correct,
+            ]);
+        }
+        foreach ([1, 2, 4] as $index) {
+            AnswerChoice::factory()->create([
+                'session_id' => $session->id, 'question_id' => $questions[$index]->id,
+                'is_correct' => $index === 2, 'help_used' => $index === 2,
+            ]);
+        }
+        $otherSession = Session::factory()->create(['user_id' => $other->id, 'deck_id' => $deck->id, 'name' => 'Other']);
+        AnswerChoice::factory()->create(['session_id' => $otherSession->id, 'question_id' => $questions[3]->id]);
+
+        $response = $this->actingAs($user)->postJson('/api/answerchoices/latest_by_question_id', [
+            'question_ids' => $questions->take(4)->modelKeys(),
+        ])->assertOk()
+            ->assertJsonPath('ever_incorrect_question_ids', [$questions[0]->id, $questions[1]->id])
+            ->assertJsonFragment(['question_id' => $questions[0]->id, 'is_correct' => 1, 'help_used' => 0]);
+
+        $created = $this->postJson('/api/sessions/newfromquestionids', [
+            'module_id' => $module->id,
+            'question_ids' => $response->json('ever_incorrect_question_ids'),
+            'deck_name' => 'Repeat all 2 ever incorrect questions',
+        ])->assertOk();
+        $newSession = Session::findOrFail($created->json('id'));
+        $this->assertEquals($user->id, $newSession->user_id);
+        $this->assertEqualsCanonicalizing([$questions[0]->id, $questions[1]->id], $newSession->deck->questions->modelKeys());
     }
 
     public function testLatestAnswersReturnsOnlyLatestAnswerForRequestedQuestions(): void
