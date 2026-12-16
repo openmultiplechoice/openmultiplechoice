@@ -1,8 +1,6 @@
 <script>
-    import { preventDefault } from 'svelte/legacy';
-
     import { onMount, onDestroy } from "svelte";
-    import { createSession } from "./NewSessionHelper.js";
+    import StatsDeckItem from "./StatsDeckItem.svelte";
 
     import Chart from 'chart.js/auto';
     import { format, parseISO } from "date-fns";
@@ -187,16 +185,7 @@
             <div class="col-lg mt-3 text-truncate">
                 <h6>New decks</h6>
                 {#each statsDecksNew as deck}
-                    <div class="alert alert-light mx-1 my-2 p-1 text-truncate small" role="alert">
-                        {#if deck.questions.length > 0}
-                            <span class="badge text-body font-monospace" title="Number of questions"><i class="bi bi-collection"></i> {@html deck.questions.length.toString().padEnd(3, ' ').replace(/ /g, '&nbsp;')}</span>
-                        {/if}
-                        <button onclick={preventDefault(() => createSession(deck.id))}
-                            type="button" class="btn btn-sm btn-primary">
-                                <i class="bi bi-rocket-takeoff"></i>
-                        </button>
-                        <a href="/decks/{deck.id}" class="alert-link text-decoration-none">{deck.name}</a>
-                    </div>
+                    <StatsDeckItem {deck} />
                 {/each}
             </div>
         {/if}
@@ -204,19 +193,7 @@
             <div class="col-lg mt-3 text-truncate">
                 <h6>Popular decks (last {statsDecksPopularTimespan} days)</h6>
                 {#each statsDecksPopular as deck}
-                    <div class="alert alert-light mx-1 my-2 p-1 text-truncate small" role="alert">
-                        {#if deck.questions.length > 0}
-                            <span class="badge text-body font-monospace" title="Number of questions"><i class="bi bi-collection"></i> {@html deck.questions.length.toString().padEnd(3, ' ').replace(/ /g, '&nbsp;')}</span>
-                        {/if}
-                        {#if deck.sessions_count}
-                            <span class="badge text-body font-monospace" title="Number of sessions"><i class="bi bi-rocket"></i> {@html deck.sessions_count.toString().padEnd(3, ' ').replace(/ /g, '&nbsp;')}</span>
-                        {/if}
-                        <button onclick={preventDefault(() => createSession(deck.id))}
-                            type="button" class="btn btn-sm btn-primary">
-                                <i class="bi bi-rocket-takeoff"></i>
-                        </button>
-                        <a href="/decks/{deck.id}" class="alert-link text-decoration-none">{deck.name}</a>
-                    </div>
+                    <StatsDeckItem {deck} showSessionsCount />
                 {/each}
             </div>
         {/if}
@@ -224,19 +201,8 @@
             <div class="col-lg mt-3 text-truncate">
                 <h6>Last used decks</h6>
                 {#each statsDecksLastUsed as deck}
-                    <div class="alert mx-1 my-2 p-1 text-truncate small"
-                        class:alert-secondary={(deck.access == "public-rw" || deck.access == "public-ro")}
-                        class:alert-light={deck.access == "public-rw-listed"}
-                        role="alert">
-                        {#if deck.questions.length > 0}
-                            <span class="badge text-body font-monospace" title="Number of questions"><i class="bi bi-collection"></i> {@html deck.questions.length.toString().padEnd(3, ' ').replace(/ /g, '&nbsp;')}</span>
-                        {/if}
-                        <button onclick={preventDefault(() => createSession(deck.id))}
-                                type="button" class="btn btn-sm btn-primary">
-                            <i class="bi bi-rocket-takeoff"></i>
-                        </button>
-                        <a href="/decks/{deck.id}" class="alert-link text-decoration-none">{deck.name}</a>
-                    </div>
+                    <StatsDeckItem {deck}
+                        variant={deck.access == "public-rw" || deck.access == "public-ro" ? "secondary" : "light"} />
                 {/each}
             </div>
         {/if}

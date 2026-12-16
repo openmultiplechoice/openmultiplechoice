@@ -6,6 +6,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 use App\Models\Deck;
+use App\Models\Module;
+use App\Models\Subject;
 use App\Models\User;
 use App\Models\Question;
 
@@ -271,5 +273,19 @@ class SessionsTest extends TestCase
         $this->actingAs($this->userA)
             ->getJson(url('/api/sessions', 2))
             ->assertStatus(404);
+    }
+
+    public function testCreateWithModulePreselectsModuleAndSubject(): void
+    {
+        $subject = Subject::create(['name' => 'Subject']);
+        $module = Module::factory()->create(['subject_id' => $subject->id]);
+
+        $this->actingAs($this->userA)
+            ->get('/sessions/create?module=' . $module->id)
+            ->assertStatus(200);
+
+        $settings = $this->userA->settings()->first();
+        $this->assertEquals($subject->id, $settings->last_subject_id);
+        $this->assertEquals($module->id, $settings->last_module_id);
     }
 }

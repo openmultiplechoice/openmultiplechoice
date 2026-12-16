@@ -69,10 +69,10 @@ class Kernel extends ConsoleKernel
 
         $schedule->call(function () {
             $newDecks = Deck::where('access', '=', 'public-rw-listed')
-                ->select('id', 'name')
+                ->select('id', 'name', 'module_id')
                 ->orderBy('id', 'desc')
                 ->limit(6)
-                ->with('questions:id')
+                ->with(['questions:id', 'module:id,name,subject_id', 'module.subject:id,name'])
                 ->get();
 
             Cache::put('stats/decks/new', $newDecks->toArray());
@@ -84,19 +84,19 @@ class Kernel extends ConsoleKernel
                 $popularDecksTimespan = $subDays;
                 $cutoffDate = Carbon::now()->subDays($subDays);
 
-                $popularDecks = Deck::select('decks.id', 'decks.name', 'decks.access',
+                $popularDecks = Deck::select('decks.id', 'decks.name', 'decks.access', 'decks.module_id',
                                     DB::raw('COUNT(sessions.id) as sessions_count'))
                     ->join('sessions', 'decks.id', '=', 'sessions.deck_id')
                     ->where('decks.access', '=', 'public-rw-listed')
                     ->where('sessions.created_at', '>=', $cutoffDate)
-                    ->groupBy('decks.id', 'decks.name', 'decks.access')
+                    ->groupBy('decks.id', 'decks.name', 'decks.access', 'decks.module_id')
                     ->having(DB::raw('COUNT(sessions.id)'), '>', 1)
                     ->orderByDesc(DB::raw('COUNT(sessions.id)'))
                     ->limit(6)
                     ->get();
 
-                // Eager load questions after grouping (can't use with() in GROUP BY query)
-                $popularDecks->load('questions:id');
+                // Eager load questions and module/subject after grouping (can't use with() in GROUP BY query)
+                $popularDecks->load(['questions:id', 'module:id,name,subject_id', 'module.subject:id,name']);
 
                 if ($popularDecks->count() == 6 && $popularDecks->min('sessions_count') > 1) {
                     break;
@@ -119,7 +119,7 @@ class Kernel extends ConsoleKernel
                 ->whereIn('decks.access', ['public-rw-listed', 'public-rw', 'public-ro'])
                 ->orderByDesc('latest_sessions.last_session_at')
                 ->limit(6)
-                ->with('questions:id')
+                ->with(['questions:id', 'module:id,name,subject_id', 'module.subject:id,name'])
                 ->get();
 
             Cache::put('stats/decks/last_used', $lastUsedDecks->toArray());

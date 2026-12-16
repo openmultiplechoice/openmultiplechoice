@@ -6,6 +6,7 @@
 
 <div class="row mb-3">
     <div class="col">
+        @include('deck-module-path', ['deck' => $deck])
         <div class="mb-2 d-flex gap-1">
             <h1 class="h4 mb-1 text-truncate" title="{{ $deck->name }}">{{ $deck->name }}</h1>
             @if($deck->submission)

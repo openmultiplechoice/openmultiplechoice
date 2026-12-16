@@ -95,6 +95,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | University year
+    |--------------------------------------------------------------------------
+    |
+    | Last day of the university year as MM-DD, e.g. 09-30. If set, decks in
+    | the new session view are grouped by university year.
+    |
+    */
+
+    'university_year_end' => env('APP_UNIVERSITY_YEAR_END'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
