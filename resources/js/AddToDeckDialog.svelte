@@ -46,7 +46,7 @@
 
     function fetchDecks() {
         axios
-            .get("/api/decks/with_question_ids")
+            .get("/api/questions/" + questionId + "/add_to_deck_candidates")
             .then(function (response) {
                 decks = response.data;
                 updateDecks();
@@ -88,7 +88,7 @@
         const decksFiltered = decks.filter((deck) => {
             // Always list decks that include the question already,
             // even if not part of the current module
-            if (deck.questions.some((q) => q.id === questionId)) return true;
+            if (deck.has_question) return true;
 
             if (settingsAddToDeckLastModuleId) {
                 return deck.module_id === settingsAddToDeckLastModuleId;
@@ -98,7 +98,7 @@
         });
 
         decksFiltered.forEach((deck) => {
-            if (deck.questions.some((q) => q.id === questionId)) {
+            if (deck.has_question) {
                 decksAdded = [...decksAdded, deck];
             } else {
                 decksOther = [...decksOther, deck];
@@ -115,7 +115,7 @@
             })
             .then(function (reponse) {
                 const deck = decks.find((d) => d.id === deckId);
-                deck.questions.push({ id: questionId });
+                deck.has_question = true;
                 updateDecks();
             })
             .catch(function (error) {
@@ -130,7 +130,7 @@
             })
             .then(function (reponse) {
                 const deck = decks.find((d) => d.id === deckId);
-                deck.questions = deck.questions.filter((q) => q.id !== questionId);
+                deck.has_question = false;
                 updateDecks();
             })
             .catch(function (error) {
@@ -150,7 +150,7 @@
             })
             .then(function (response) {
                 const deck = response.data;
-                deck.questions = [];
+                deck.has_question = false;
                 decks.push(deck);
                 addQuestionToDeck(deck.id);
                 deckName = '';

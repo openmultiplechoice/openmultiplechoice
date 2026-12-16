@@ -47,8 +47,8 @@
     "file": "assets/SessionQuestionView-Bs8ChTwW.css",
     "src": "_SessionQuestionView-Bs8ChTwW.css"
   },
-  "_SessionQuestionView-CtSaGJ3h.js": {
-    "file": "assets/SessionQuestionView-CtSaGJ3h.js",
+  "_SessionQuestionView-DXZzEDny.js": {
+    "file": "assets/SessionQuestionView-DXZzEDny.js",
     "name": "SessionQuestionView",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
@@ -406,17 +406,17 @@
     ]
   },
   "resources/js/QuestionView.js": {
-    "file": "assets/QuestionView-BpYEwxt_.js",
+    "file": "assets/QuestionView-L_TeZH8n.js",
     "name": "QuestionView",
     "src": "resources/js/QuestionView.js",
     "isEntry": true,
     "imports": [
       "_client-DLusM-V0.js",
-      "_SessionQuestionView-CtSaGJ3h.js"
+      "_SessionQuestionView-DXZzEDny.js"
     ]
   },
   "resources/js/SessionView.js": {
-    "file": "assets/SessionView-f-aUMSl-.js",
+    "file": "assets/SessionView-g6YHU4Rm.js",
     "name": "SessionView",
     "src": "resources/js/SessionView.js",
     "isEntry": true,
@@ -431,7 +431,7 @@
       "_purify.es-D2gWityX.js",
       "_utils-YWrdGE6i.js",
       "_hotkeys-js-CYmCeBKR.js",
-      "_SessionQuestionView-CtSaGJ3h.js",
+      "_SessionQuestionView-DXZzEDny.js",
       "_StatsHelper-D_1mjylR.js",
       "_UserSettingsStore-Bp00wLGy.js"
     ],

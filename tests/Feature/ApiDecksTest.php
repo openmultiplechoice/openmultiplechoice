@@ -114,7 +114,7 @@ class ApiDecksTest extends TestCase
             ->assertStatus(404);
     }
 
-    public function testIndexWithQuestionIdsReturnsAddToDeckCandidates(): void
+    public function testIndexAddToDeckCandidates(): void
     {
         $ownedQuestion = Question::factory()->create();
         $bookmarkedQuestion = Question::factory()->create();
@@ -166,7 +166,7 @@ class ApiDecksTest extends TestCase
         $unbookmarkedWritableDeck->questions()->attach(Question::factory()->create()->id);
 
         $response = $this->actingAs($this->userB)
-            ->getJson('/api/decks/with_question_ids')
+            ->getJson('/api/questions/' . $ownedQuestion->id . '/add_to_deck_candidates')
             ->assertOk()
             ->assertJsonCount(2);
 
@@ -177,13 +177,15 @@ class ApiDecksTest extends TestCase
             $decks->pluck('id')->all()
         );
 
-        $this->assertEquals(
-            [$ownedQuestion->id],
-            collect($decks->firstWhere('id', $ownedDeck->id)['questions'])->pluck('id')->all()
-        );
-        $this->assertEquals(
-            [$bookmarkedQuestion->id],
-            collect($decks->firstWhere('id', $bookmarkedWritableDeck->id)['questions'])->pluck('id')->all()
-        );
+        $this->assertTrue($decks->firstWhere('id', $ownedDeck->id)['has_question']);
+        $this->assertFalse($decks->firstWhere('id', $bookmarkedWritableDeck->id)['has_question']);
+        $this->assertArrayNotHasKey('questions', $decks->first());
+    }
+
+    public function testIndexAddToDeckCandidatesForUnknownQuestion(): void
+    {
+        $this->actingAs($this->userB)
+            ->getJson('/api/questions/0/add_to_deck_candidates')
+            ->assertNotFound();
     }
 }
