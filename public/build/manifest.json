@@ -3,18 +3,18 @@
     "file": "assets/Messages-BOxywP3T.css",
     "src": "_Messages-BOxywP3T.css"
   },
-  "_Messages-mQZp502a.js": {
-    "file": "assets/Messages-mQZp502a.js",
+  "_Messages-Djd3Ui-3.js": {
+    "file": "assets/Messages-Djd3Ui-3.js",
     "name": "Messages",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_debounce-CycxUHvJ.js",
+      "_client-BeRmBzm1.js",
+      "_debounce-BL352SDu.js",
       "_hotkeys-js-CYmCeBKR.js",
-      "_purify.es-D2gWityX.js",
+      "_purify.es-CSQaqc1i.js",
       "_parseISO-D2y0MFeZ.js",
       "_formatDistance-DRiCan_0.js",
-      "_UserSettingsStore-Bp00wLGy.js"
+      "_UserSettingsStore-D8Ot9g90.js"
     ],
     "css": [
       "assets/Messages-BOxywP3T.css"
@@ -24,41 +24,41 @@
     "file": "assets/NewSessionHelper-CaiafG_m.js",
     "name": "NewSessionHelper"
   },
-  "_QuestionForm-CgFdB9st.js": {
-    "file": "assets/QuestionForm-CgFdB9st.js",
+  "_QuestionForm-CmGtdwFW.js": {
+    "file": "assets/QuestionForm-CmGtdwFW.js",
     "name": "QuestionForm",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_lodash-Kiw1ruBY.js",
-      "_debounce-CycxUHvJ.js",
-      "_purify.es-D2gWityX.js",
+      "_client-BeRmBzm1.js",
+      "_lodash-zg6qGhnp.js",
+      "_debounce-BL352SDu.js",
+      "_purify.es-CSQaqc1i.js",
       "_hotkeys-js-CYmCeBKR.js"
     ]
   },
-  "_SessionProgressBar-Bv19SJgD.js": {
-    "file": "assets/SessionProgressBar-Bv19SJgD.js",
+  "_SessionProgressBar-CSU7vvnI.js": {
+    "file": "assets/SessionProgressBar-CSU7vvnI.js",
     "name": "SessionProgressBar",
     "imports": [
-      "_client-DLusM-V0.js"
+      "_client-BeRmBzm1.js"
     ]
   },
   "_SessionQuestionView-Bs8ChTwW.css": {
     "file": "assets/SessionQuestionView-Bs8ChTwW.css",
     "src": "_SessionQuestionView-Bs8ChTwW.css"
   },
-  "_SessionQuestionView-DXZzEDny.js": {
-    "file": "assets/SessionQuestionView-DXZzEDny.js",
+  "_SessionQuestionView-CzqABBqz.js": {
+    "file": "assets/SessionQuestionView-CzqABBqz.js",
     "name": "SessionQuestionView",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_purify.es-D2gWityX.js",
-      "_lodash-Kiw1ruBY.js",
+      "_client-BeRmBzm1.js",
+      "_purify.es-CSQaqc1i.js",
+      "_lodash-zg6qGhnp.js",
       "_hotkeys-js-CYmCeBKR.js",
-      "_debounce-CycxUHvJ.js",
-      "_QuestionForm-CgFdB9st.js",
-      "_UserSettingsStore-Bp00wLGy.js",
+      "_debounce-BL352SDu.js",
+      "_QuestionForm-CmGtdwFW.js",
+      "_UserSettingsStore-D8Ot9g90.js",
       "_utils-YWrdGE6i.js"
     ],
     "css": [
@@ -69,19 +69,19 @@
     "file": "assets/StatsHelper-D_1mjylR.js",
     "name": "StatsHelper"
   },
-  "_UserSettingsStore-Bp00wLGy.js": {
-    "file": "assets/UserSettingsStore-Bp00wLGy.js",
+  "_UserSettingsStore-D8Ot9g90.js": {
+    "file": "assets/UserSettingsStore-D8Ot9g90.js",
     "name": "UserSettingsStore",
     "imports": [
-      "_client-DLusM-V0.js"
+      "_client-BeRmBzm1.js"
     ]
   },
-  "_client-DLusM-V0.js": {
-    "file": "assets/client-DLusM-V0.js",
+  "_client-BeRmBzm1.js": {
+    "file": "assets/client-BeRmBzm1.js",
     "name": "client"
   },
-  "_debounce-CycxUHvJ.js": {
-    "file": "assets/debounce-CycxUHvJ.js",
+  "_debounce-BL352SDu.js": {
+    "file": "assets/debounce-BL352SDu.js",
     "name": "debounce",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js"
@@ -98,8 +98,8 @@
     "file": "assets/hotkeys-js-CYmCeBKR.js",
     "name": "hotkeys-js"
   },
-  "_lodash-Kiw1ruBY.js": {
-    "file": "assets/lodash-Kiw1ruBY.js",
+  "_lodash-zg6qGhnp.js": {
+    "file": "assets/lodash-zg6qGhnp.js",
     "name": "lodash",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js"
@@ -109,16 +109,16 @@
     "file": "assets/parseISO-D2y0MFeZ.js",
     "name": "parseISO"
   },
-  "_purify.es-D2gWityX.js": {
-    "file": "assets/purify.es-D2gWityX.js",
+  "_purify.es-CSQaqc1i.js": {
+    "file": "assets/purify.es-CSQaqc1i.js",
     "name": "purify.es"
   },
   "_rolldown-runtime-BLXQ4ufn.js": {
     "file": "assets/rolldown-runtime-BLXQ4ufn.js",
     "name": "rolldown-runtime"
   },
-  "_sql-wasm-BOru8cDj.js": {
-    "file": "assets/sql-wasm-BOru8cDj.js",
+  "_sql-wasm-Bx1TNJtx.js": {
+    "file": "assets/sql-wasm-Bx1TNJtx.js",
     "name": "sql-wasm",
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js"
@@ -140,7 +140,7 @@
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
   },
   "node_modules/bootstrap/dist/js/bootstrap.esm.js": {
-    "file": "assets/bootstrap.esm-DXqk65LV.js",
+    "file": "assets/bootstrap.esm-Bs199LEJ.js",
     "name": "bootstrap.esm",
     "src": "node_modules/bootstrap/dist/js/bootstrap.esm.js",
     "isEntry": true,
@@ -153,7 +153,7 @@
     "src": "node_modules/sql.js/dist/sql-wasm.wasm"
   },
   "node_modules/trix/dist/trix.esm.js": {
-    "file": "assets/trix.esm-BymL60Y5.js",
+    "file": "assets/trix.esm-B6jStX4D.js",
     "name": "trix.esm",
     "src": "node_modules/trix/dist/trix.esm.js",
     "isEntry": true
@@ -311,163 +311,163 @@
     "src": "resources/font-files/InterVariable.woff2"
   },
   "resources/js/DeckExport.js": {
-    "file": "assets/DeckExport-DarV6jr7.js",
+    "file": "assets/DeckExport-ChN_rLFk.js",
     "name": "DeckExport",
     "src": "resources/js/DeckExport.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_sql-wasm-BOru8cDj.js"
+      "_client-BeRmBzm1.js",
+      "_sql-wasm-Bx1TNJtx.js"
     ]
   },
   "resources/js/DeckForm.js": {
-    "file": "assets/DeckForm-BEt79Ccx.js",
+    "file": "assets/DeckForm-BHivSwcW.js",
     "name": "DeckForm",
     "src": "resources/js/DeckForm.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_debounce-CycxUHvJ.js",
-      "_QuestionForm-CgFdB9st.js",
-      "_purify.es-D2gWityX.js",
+      "_client-BeRmBzm1.js",
+      "_debounce-BL352SDu.js",
+      "_QuestionForm-CmGtdwFW.js",
+      "_purify.es-CSQaqc1i.js",
       "_utils-YWrdGE6i.js",
       "_hotkeys-js-CYmCeBKR.js"
     ]
   },
   "resources/js/DeckImport.js": {
-    "file": "assets/DeckImport-uX6GMVm0.js",
+    "file": "assets/DeckImport-D5zb-94F.js",
     "name": "DeckImport",
     "src": "resources/js/DeckImport.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_sql-wasm-BOru8cDj.js",
-      "_lodash-Kiw1ruBY.js"
+      "_client-BeRmBzm1.js",
+      "_sql-wasm-Bx1TNJtx.js",
+      "_lodash-zg6qGhnp.js"
     ]
   },
   "resources/js/IndexSessionView.js": {
-    "file": "assets/IndexSessionView-BgtuKvLq.js",
+    "file": "assets/IndexSessionView-D2sY1m1_.js",
     "name": "IndexSessionView",
     "src": "resources/js/IndexSessionView.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_debounce-CycxUHvJ.js",
+      "_client-BeRmBzm1.js",
+      "_debounce-BL352SDu.js",
       "_parseISO-D2y0MFeZ.js",
       "_formatDistance-DRiCan_0.js",
-      "_SessionProgressBar-Bv19SJgD.js",
+      "_SessionProgressBar-CSU7vvnI.js",
       "_StatsHelper-D_1mjylR.js",
-      "_UserSettingsStore-Bp00wLGy.js"
+      "_UserSettingsStore-D8Ot9g90.js"
     ],
     "css": [
       "assets/IndexSessionView-DucrtVuO.css"
     ]
   },
   "resources/js/IndexStatsView.js": {
-    "file": "assets/IndexStatsView-z4k-K8vn.js",
+    "file": "assets/IndexStatsView-VFkOpt4o.js",
     "name": "IndexStatsView",
     "src": "resources/js/IndexStatsView.js",
     "isEntry": true,
     "imports": [
-      "_client-DLusM-V0.js",
+      "_client-BeRmBzm1.js",
       "_NewSessionHelper-CaiafG_m.js",
       "_parseISO-D2y0MFeZ.js"
     ]
   },
   "resources/js/Messages.js": {
-    "file": "assets/Messages-CmVipwxT.js",
+    "file": "assets/Messages-C0ZwiFe9.js",
     "name": "Messages",
     "src": "resources/js/Messages.js",
     "isEntry": true,
     "imports": [
-      "_Messages-mQZp502a.js",
-      "_client-DLusM-V0.js"
+      "_Messages-Djd3Ui-3.js",
+      "_client-BeRmBzm1.js"
     ]
   },
   "resources/js/NewSessionView.js": {
-    "file": "assets/NewSessionView-CSb5FFVT.js",
+    "file": "assets/NewSessionView-Cv3RoOvG.js",
     "name": "NewSessionView",
     "src": "resources/js/NewSessionView.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_purify.es-D2gWityX.js",
-      "_lodash-Kiw1ruBY.js",
+      "_client-BeRmBzm1.js",
+      "_purify.es-CSQaqc1i.js",
+      "_lodash-zg6qGhnp.js",
       "_parseISO-D2y0MFeZ.js",
       "_StatsHelper-D_1mjylR.js",
       "_NewSessionHelper-CaiafG_m.js",
-      "_UserSettingsStore-Bp00wLGy.js",
+      "_UserSettingsStore-D8Ot9g90.js",
       "_utils-YWrdGE6i.js"
     ]
   },
   "resources/js/QuestionView.js": {
-    "file": "assets/QuestionView-L_TeZH8n.js",
+    "file": "assets/QuestionView-C1VVSZvM.js",
     "name": "QuestionView",
     "src": "resources/js/QuestionView.js",
     "isEntry": true,
     "imports": [
-      "_client-DLusM-V0.js",
-      "_SessionQuestionView-DXZzEDny.js"
+      "_client-BeRmBzm1.js",
+      "_SessionQuestionView-CzqABBqz.js"
     ]
   },
   "resources/js/SessionView.js": {
-    "file": "assets/SessionView-CBZxXIjL.js",
+    "file": "assets/SessionView-SmRjv8gQ.js",
     "name": "SessionView",
     "src": "resources/js/SessionView.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_debounce-CycxUHvJ.js",
-      "_Messages-mQZp502a.js",
+      "_client-BeRmBzm1.js",
+      "_debounce-BL352SDu.js",
+      "_Messages-Djd3Ui-3.js",
       "_parseISO-D2y0MFeZ.js",
       "_formatDistance-DRiCan_0.js",
-      "_SessionProgressBar-Bv19SJgD.js",
-      "_purify.es-D2gWityX.js",
+      "_SessionProgressBar-CSU7vvnI.js",
+      "_purify.es-CSQaqc1i.js",
       "_utils-YWrdGE6i.js",
       "_hotkeys-js-CYmCeBKR.js",
-      "_SessionQuestionView-DXZzEDny.js",
+      "_SessionQuestionView-CzqABBqz.js",
       "_StatsHelper-D_1mjylR.js",
-      "_UserSettingsStore-Bp00wLGy.js"
+      "_UserSettingsStore-D8Ot9g90.js"
     ],
     "css": [
       "assets/SessionView-DnPF3BDz.css"
     ]
   },
   "resources/js/ThemeModeButton.js": {
-    "file": "assets/ThemeModeButton-BlQcnR34.js",
+    "file": "assets/ThemeModeButton-Crqh7TPs.js",
     "name": "ThemeModeButton",
     "src": "resources/js/ThemeModeButton.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_client-DLusM-V0.js",
-      "_debounce-CycxUHvJ.js",
-      "_UserSettingsStore-Bp00wLGy.js"
+      "_client-BeRmBzm1.js",
+      "_debounce-BL352SDu.js",
+      "_UserSettingsStore-D8Ot9g90.js"
     ]
   },
   "resources/js/UserSettingsView.js": {
-    "file": "assets/UserSettingsView-DMXOxHwl.js",
+    "file": "assets/UserSettingsView-FD7XyC8c.js",
     "name": "UserSettingsView",
     "src": "resources/js/UserSettingsView.js",
     "isEntry": true,
     "imports": [
-      "_client-DLusM-V0.js"
+      "_client-BeRmBzm1.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Ci3o97zw.js",
+    "file": "assets/app-DzXx-cII.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-BLXQ4ufn.js",
-      "_lodash-Kiw1ruBY.js",
+      "_lodash-zg6qGhnp.js",
       "_utils-YWrdGE6i.js"
     ]
   },
