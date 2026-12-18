@@ -1,0 +1,1 @@
+import{t as e}from"./Messages-Djd3Ui-3.js";import{k as t}from"./client-BeRmBzm1.js";var n=document.getElementById(`MessagesView`);t(e,{target:n,props:{questionId:n.dataset.questionId,questionContext:{isAnswered:!0}}});
